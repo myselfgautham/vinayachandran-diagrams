@@ -32,6 +32,8 @@ The API requires four fields to generate a diagram.
 | `reproducibility` | `string` | Yes      | Displayed in the right (green) diamond.  |
 | `special`         | `object` | Yes      | Displayed in the bottom (white) diamond. |
 
+For severity, use the documented symbolic values: `**`, `*`, `+`, `|`, `-`, `\`, or `~`. The API validates the field as a text string and does not impose a fixed severity hierarchy; the specification determines the meaning of each symbol.
+
 ### General String Rules
 
 All string values must:
@@ -119,7 +121,7 @@ Each path must contain between 1 and 5,000 characters. A maximum of 12 paths is 
 
 The `fill` and `stroke` properties accept:
 
-- Three-digit hexadecimal colors: `#RGB`
+- Three-digit hexadecimal colours: `#RGB`
 - Six-digit hexadecimal colours: `#RRGGBB`
 - `none`
 
@@ -157,7 +159,7 @@ The following example generates a diagram with a custom star-shaped SVG symbol i
 curl -X POST http://localhost:4321/api/v1/diagrams \
   -H "Content-Type: application/json" \
   -d '{
-    "severity": "2",
+    "severity": "-",
     "priority": "4",
     "reproducibility": "1",
     "special": {

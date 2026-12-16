@@ -3,8 +3,6 @@ title: Quick Start
 description: Generate your first Vinayachandran Diagram in a few minutes using the Diagram Generation API.
 ---
 
-# Quick Start
-
 Create your first Vinayachandran Diagram by sending a JSON request to the Diagram Generation API. The API returns an SVG image that you can save, display, or integrate into your application.
 
 ## 1. Understand the Four Fields
@@ -18,7 +16,7 @@ Every diagram contains four sections:
 | Right    | Green  | `reproducibility` | How easily the error can be reproduced.              |
 | Bottom   | White  | `special`         | The error classification or an additional indicator. |
 
-Severity uses symbols rather than the numerical scale. Its levels range from `**` (Blocker) down to `~` (Trivial). Numerical dimensions use an inverted scale: `0` represents the highest possible level. The permitted scale for each numerical dimension is defined by the applicable specification.
+Severity uses symbols rather than the numerical scale. The hierarchy runs from `**` (Blocker) down to `~` (Trivial). Numerical dimensions use an inverted scale: `0` represents the highest possible level. Do not assume a fixed maximum numerical value; use the scale defined by the applicable specification.
 
 ## 2. Start the API
 
@@ -101,7 +99,7 @@ curl -X POST http://localhost:4321/api/v1/diagrams \
   --output warning-diagram.svg
 ```
 
-For more information about custom symbols, including path syntax, colours, and `viewBox`, see [Customisation](./customization).
+For more information about custom symbols, including path syntax, colours, and `viewBox`, see [Customisation](/common-guides/customization).
 
 ## 5. Generate a Diagram in JavaScript
 
@@ -162,9 +160,9 @@ The generated SVG has a `1000 × 1000` viewBox and is returned inline as `vinaya
 
 ## Next Steps
 
-- [Diagram Anatomy](./diagram-anatomy) — understand each section of the diagram.
-- [Classification System](./classification-system) — learn the severity symbols and numerical dimensions.
-- [Special Properties](./special-properties) — see the available error-classification indicators.
-- [Creating Diagrams](./creating-diagrams) — read the complete API reference.
-- [Customisation](./customization) — create custom SVG symbols for the white section.
-- [Practical Examples](./practical-examples) — explore example error scenarios.
+- [Diagram Anatomy](/core-concepts/diagram-anatomy) — understand each section of the diagram.
+- [Classification System](/core-concepts/classification-systems) — learn the severity symbols and numerical dimensions.
+- [Special Properties](/core-concepts/special-properties) — see the available error-classification indicators.
+- [Creating Diagrams](/common-guides/creating-diagrams) — read the complete API reference.
+- [Customisation](/common-guides/customization) — create custom SVG symbols for the white section.
+- [Practical Examples](/common-guides/practical-examples) — explore example error scenarios.

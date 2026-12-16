@@ -37,6 +37,7 @@ const { request, alt, caption } = Astro.props;
     width="500"
     height="500"
     loading="lazy"
+    hidden
   />
   <figcaption>{caption}</figcaption>
   <p
@@ -138,6 +139,7 @@ const { request, alt, caption } = Astro.props;
         const objectUrl = URL.createObjectURL(svgBlob);
         generatedObjectUrls.push(objectUrl);
         image.src = objectUrl;
+        image.hidden = false;
 
         if (status) status.hidden = true;
       } catch (error) {
