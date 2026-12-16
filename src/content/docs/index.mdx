@@ -1,40 +1,42 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Ahoy, adventurers! 👋
+description: Discover Vinayachandran Diagrams, a visual error triage system inspired by the NFPA 704 Safety Diamond, designed to simplify error classification, severity assessment, and debugging.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: Stop reading logs. Start seeing errors. A new visual language for error triage, inspired by the NFPA 704 Safety Diamond.
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/example-diagram.png
   actions:
-    - text: Example Guide
+    - text: Let's get started!
       link: /guides/example/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: Developed by Whynt.
+      link: https://whynt.in
       icon: external
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid } from "@astrojs/starlight/components";
 
-## Next steps
+## Every error has a story. Make it visible.
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+  <Card title="Rich Error Context" icon="error">
+    Visualize error types, characteristics, and specialized properties in a
+    structured format.
+  </Card>
+  <Card title="Enhanced Severity Assessment" icon="notes">
+    Communicate severity, impact, and urgency for effective prioritization.
+  </Card>
+  <Card title="Extensible by Design" icon="puzzle">
+    Enable developers to contribute, customize, and expand the system.
+  </Card>
+  <Card title="Standardised Error Communication" icon="open-book">
+    Establish a consistent visual language across teams and technology
+    ecosystems.
+  </Card>
+  <Card title="More Efficient Error Triage" icon="code-branch">
+    Establish a consistent visual language across teams and technology
+    ecosystems.
+  </Card>
 </CardGrid>

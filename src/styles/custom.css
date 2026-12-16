@@ -1,0 +1,13 @@
+/* Dark mode: crisp white/light-gray accents on default dark background */
+:root {
+  --sl-color-accent-low: #262626;
+  --sl-color-accent: #d4d4d4;
+  --sl-color-accent-high: #ffffff;
+}
+
+/* Light mode: deep black/charcoal accents on default light background */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e5e5e5;
+  --sl-color-accent: #171717;
+  --sl-color-accent-high: #000000;
+}
