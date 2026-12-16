@@ -22,6 +22,10 @@ export default defineConfig({
             "getting-started/motivation-and-philosophy",
           ],
         },
+        {
+          label: "Community",
+          items: ["community/contributing"],
+        },
       ],
     }),
   ],
