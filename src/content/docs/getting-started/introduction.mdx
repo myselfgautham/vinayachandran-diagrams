@@ -1,0 +1,72 @@
+---
+title: Introduction
+description: An introduction to Vinayachandran Diagrams, an extensible visual error triage system for classifying, assessing, and communicating software errors.
+---
+
+Vinayachandran Diagrams are a **visual error and bug triage system** designed to simplify error classification, severity assessment, prioritisation, and debugging.
+
+They are also known as **Whynt Triage Diagrams** or **Error Diamonds**.
+
+The open-source system was developed by **Gautham Vinayachandran**, an Indian programmer and computer scientist, and founder of [Whynt](https://whynt.in/), a software services company serving small and medium-sized businesses.
+
+### What are Vinayachandran Diagrams?
+
+A Vinayachandran Diagram is a **visual triage representation** that helps developers understand, classify, and assess software errors and bugs.
+
+Inspired by the NFPA 704 Safety Diamond, the system uses a structured visual format to communicate four key dimensions of an error:
+
+1. **Severity:** The extent of the impact on the affected users or system components.
+2. **Priority:** The urgency of resolution, determined by business impact and operational requirements.
+3. **Reproducibility:** How easily and consistently the error can be reproduced, including the effort required.
+4. **Classification:** The nature and type of the error, represented through dedicated symbols.
+
+The system is **fully extensible**. Individuals and organisations can introduce custom symbols, classifications, and properties to suit their specific requirements. All custom extensions must be properly documented to ensure clarity and consistency.
+
+Developers can also contribute improvements to the core specification, provided the proposed changes offer meaningful value to the system.
+
+## Why Do They Exist?
+
+Software errors are often presented through inconsistent messages, logs, and classifications, making them difficult to interpret and communicate.
+
+Vinayachandran Diagrams address this challenge by introducing a standardised visual language that allows developers to quickly identify and understand errors through their nature, severity, priority, and specialised properties.
+
+The objective is to make error information more structured, accessible, and easier to interpret across development environments.
+
+## Design Philosophy
+
+Vinayachandran Diagrams are built around three fundamental principles: **clarity, consistency, and extensibility**.
+
+The goal is to make complex error information immediately understandable through a compact visual representation. Every element should communicate meaningful information while remaining intuitive, adaptable, and accessible across different technologies and development environments.
+
+:::note
+
+### Inspired by NFPA 704
+
+The NFPA 704 Safety Diamond demonstrates how complex safety information can be communicated through a simple, standardised visual language.
+
+Vinayachandran Diagrams draw inspiration from this approach, adapting the idea of structured visual communication to software error triage. They use a visual system to represent the nature, severity, and specialised properties of software errors.
+
+The underlying principle is simple: make critical information recognisable at a glance.
+:::
+
+## Goals and Use Cases
+
+### 1. Goals
+
+Vinayachandran Diagrams aim to:
+
+- **Standardise Error Representation:** Establish a consistent visual language for describing software errors.
+- **Improve Clarity:** Make error nature, severity, and specialised properties easier to interpret.
+- **Simplify Triage:** Support faster error assessment and prioritisation.
+- **Encourage Extensibility:** Enable community contributions and custom adaptations.
+- **Promote Adoption:** Provide a flexible system applicable across technologies and development environments.
+
+### 2. Use Cases
+
+Vinayachandran Diagrams can be used for:
+
+- **Software Development:** Classifying and documenting errors during development.
+- **Debugging and Diagnostics:** Communicating error characteristics during investigation.
+- **Incident Management:** Supporting error assessment and prioritisation.
+- **Monitoring Systems:** Presenting error information in dashboards and monitoring tools.
+- **Team Collaboration:** Establishing a shared visual language for communicating errors across engineering teams.

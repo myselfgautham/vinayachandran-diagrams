@@ -14,7 +14,15 @@ export default defineConfig({
           href: "https://github.com/myselfgautham",
         },
       ],
-      sidebar: [],
+      sidebar: [
+        {
+          label: "Getting Started",
+          items: [
+            "getting-started/introduction",
+            "getting-started/motivation-and-philosophy",
+          ],
+        },
+      ],
     }),
   ],
 });
