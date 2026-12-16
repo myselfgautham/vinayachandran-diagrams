@@ -1,0 +1,132 @@
+---
+title: Diagram Anatomy
+description: Understand the structure, components, colours, and attributes of a Vinayachandran Diagram.
+---
+
+# Diagram Anatomy
+
+A Vinayachandran Diagram consists of four distinct diamond-shaped sections, each representing a different dimension of a software error.
+
+Each section communicates specific information through its position, color, and displayed value or symbol.
+
+## Structure
+
+The diagram is divided into four regions surrounding a common central point.
+
+| Position | Colour | Attribute              |
+| -------- | ------ | ---------------------- |
+| Top      | Red    | Priority               |
+| Left     | Blue   | Severity               |
+| Right    | Green  | Ease of Reproduction   |
+| Bottom   | White  | Special Symbol or Text |
+
+Each region operates independently and represents a separate characteristic of the error.
+
+## Components
+
+### 1. Priority
+
+<badge color="danger">Red · Top</badge>
+
+The red section represents the **priority of resolution**.
+
+It communicates how urgently an error should be addressed, taking business interests and operational requirements into consideration.
+
+Priority helps developers determine which issues require attention first.
+
+### 2. Severity
+
+<badge color="info">Blue · Left</badge>
+
+The blue section represents the **severity of the error**.
+
+It communicates the extent of the impact an error has on the affected user-space or system components.
+
+Severity helps developers understand the potential consequences of an issue.
+
+### 3. Ease of Reproduction
+
+<badge color="success">Green · Right</badge>
+
+The green section represents the **ease of reproducing an error**.
+
+It communicates how easily and consistently an issue can be reproduced, taking the effort and time required into consideration.
+
+This helps developers understand the reproducibility of an issue during investigation and debugging.
+
+### 4. Special Symbol or Text
+
+<badge>White · Bottom</badge>
+
+The white section is reserved for **special symbols or textual indicators**.
+
+Unlike the other sections, this region is not restricted to a specific numeric value. It can accommodate custom symbols, visual indicators, or text that communicate additional information about an error.
+
+The section is also extensible, allowing developers and organizations to introduce specialized indicators according to their requirements.
+
+All custom symbols and conventions should be properly documented to maintain consistency and interpretability.
+
+## Color Reference
+
+The colors provide a consistent visual distinction between the four attributes.
+
+| Colour            | Attribute              | Position |
+| ----------------- | ---------------------- | -------- |
+| Red (`#C92F35`)   | Priority               | Top      |
+| Blue (`#06458B`)  | Severity               | Left     |
+| Green (`#708900`) | Ease of Reproduction   | Right    |
+| White (`#FFFFFF`) | Special Symbol or Text | Bottom   |
+
+The colors are part of the visual identification system and should remain consistent across standard implementations.
+
+## Reading a Diagram
+
+To interpret a Vinayachandran Diagram, examine each region independently.
+
+1. Identify the priority from the red section.
+2. Determine the severity from the blue section.
+3. Assess ease of reproduction from the green section.
+4. Examine the white section for additional symbols or textual indicators.
+
+Together, these four regions provide a compact representation of an error's essential characteristics.
+
+## Extensibility
+
+The diagram structure is designed to accommodate additional information through its special section and documented extensions.
+
+Developers and organizations can introduce custom symbols, textual indicators, and specialized conventions to suit their requirements.
+
+Custom additions should:
+
+- Have a clearly defined meaning.
+- Be properly documented.
+- Avoid conflicting with existing conventions.
+- Remain distinguishable from established symbols and classifications.
+
+Extensions should preserve the fundamental structure of the diagram to maintain interoperability.
+
+## Example
+
+Consider a diagram with the following attributes:
+
+| Section         | Value | Meaning                      |
+| --------------- | ----- | ---------------------------- |
+| Priority        | `1`   | Resolution priority          |
+| Severity        | `+`   | Severity indicator           |
+| Reproducibility | `3`   | Reproducibility indicator    |
+| Special         | `MAY` | Additional textual indicator |
+
+This example demonstrates how different types of information can coexist within a single visual representation.
+
+The exact interpretation of individual values and symbols is determined by the applicable Vinayachandran specification and documented extensions.
+
+## Summary
+
+A Vinayachandran Diagram brings four distinct error characteristics into a single visual representation:
+
+- **Red:** How urgently should the error be resolved?
+- **Blue:** How severe is the error?
+- **Green:** How easily can the error be reproduced?
+- **White:** What additional information or special indicators should be communicated?
+
+The result is a compact, extensible, and consistent visual approach to software error triage.

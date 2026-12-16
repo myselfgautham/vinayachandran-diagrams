@@ -1,0 +1,162 @@
+---
+interface DiagramPath {
+  d: string;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number;
+}
+
+type SpecialContent =
+  | { type: "text"; value: string }
+  | { type: "svg"; viewBox?: string; paths: DiagramPath[] };
+
+interface DiagramRequest {
+  severity: string;
+  priority: string;
+  reproducibility: string;
+  special: SpecialContent;
+}
+
+interface Props {
+  request: DiagramRequest;
+  alt: string;
+  caption: string;
+}
+
+const { request, alt, caption } = Astro.props;
+---
+
+<figure
+  class="diagram-preview"
+  data-vinayachandran-diagram
+  data-request={JSON.stringify(request)}
+>
+  <img
+    class="diagram-preview__image"
+    alt={alt}
+    width="500"
+    height="500"
+    loading="lazy"
+  />
+  <figcaption>{caption}</figcaption>
+  <p
+    class="diagram-preview__status"
+    data-diagram-status
+    role="status"
+    aria-live="polite"
+  >
+    Generating diagram…
+  </p>
+</figure>
+
+<style>
+  .diagram-preview {
+    margin: 1.5rem 0;
+  }
+
+  .diagram-preview__image {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .diagram-preview figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+
+  .diagram-preview__status {
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+</style>
+
+<script>
+  interface DiagramRequest {
+    severity: string;
+    priority: string;
+    reproducibility: string;
+    special:
+      | { type: "text"; value: string }
+      | {
+          type: "svg";
+          viewBox?: string;
+          paths: Array<{
+            d: string;
+            fill?: string;
+            stroke?: string;
+            strokeWidth?: number;
+          }>;
+        };
+  }
+
+  const generatedObjectUrls: string[] = [];
+  const previews = document.querySelectorAll<HTMLElement>(
+    "[data-vinayachandran-diagram]",
+  );
+
+  await Promise.all(
+    Array.from(previews).map(async (preview) => {
+      const image = preview.querySelector("img");
+      const status = preview.querySelector<HTMLElement>(
+        "[data-diagram-status]",
+      );
+      const rawRequest = preview.getAttribute("data-request");
+
+      if (!(image instanceof HTMLImageElement) || !rawRequest) {
+        if (status) status.textContent = "Diagram configuration is invalid.";
+        return;
+      }
+
+      try {
+        const requestBody = JSON.parse(rawRequest) as DiagramRequest;
+        const response = await fetch("/api/v1/diagrams", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(requestBody),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Diagram API returned HTTP ${response.status}.`);
+        }
+
+        const contentType = response.headers.get("content-type") ?? "";
+        if (!contentType.includes("image/svg+xml")) {
+          throw new Error("The Diagram API did not return an SVG image.");
+        }
+
+        const svgBlob = await response.blob();
+        const objectUrl = URL.createObjectURL(svgBlob);
+        generatedObjectUrls.push(objectUrl);
+        image.src = objectUrl;
+
+        if (status) status.hidden = true;
+      } catch (error) {
+        console.error("Could not generate Vinayachandran Diagram:", error);
+        if (status) {
+          status.textContent =
+            "Diagram unavailable. Check the Diagram API and reload the page.";
+        }
+      }
+    }),
+  );
+
+  window.addEventListener(
+    "pagehide",
+    () => {
+      for (const objectUrl of generatedObjectUrls) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    },
+    { once: true },
+  );
+</script>

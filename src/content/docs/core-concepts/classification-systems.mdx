@@ -1,0 +1,217 @@
+---
+title: Classification System
+description: Understand the classification system of Vinayachandran Diagrams, including priority, severity symbols, ease of reproduction, and special indicators.
+---
+
+# Classification System
+
+The Vinayachandran classification system provides a structured way to represent and distinguish software errors through four independent dimensions: priority, severity, ease of reproduction, and special indicators.
+
+Each dimension communicates a different characteristic of an error, allowing developers to assess and understand issues through a consistent visual representation.
+
+## Classification Dimensions
+
+A Vinayachandran Diagram uses four distinct components:
+
+| Component            | Position       | Represents                                |
+| -------------------- | -------------- | ----------------------------------------- |
+| Priority             | Red · Top      | Urgency of resolution                     |
+| Severity             | Blue · Left    | Impact of the error                       |
+| Ease of Reproduction | Green · Right  | Reproducibility of the error              |
+| Special Indicators   | White · Bottom | Additional classifications and properties |
+
+## Numerical Classification
+
+### The Zero-Based Principle
+
+Vinayachandran Diagrams follow an inverted numerical classification system wherever numerical values are used.
+
+**0 represents the highest possible classification level.** As the numerical value increases, the represented level decreases.
+
+For example:
+
+| Value | Relative Classification |
+| ----- | ----------------------- |
+| `0`   | Highest possible level  |
+| `1`   | Below the highest level |
+| `2`   | Below level 1           |
+| `3`   | Below level 2           |
+| `4`   | Below level 3           |
+
+The numerical sequence continues according to the defined scale of each dimension.
+
+:::note
+
+### Important
+
+Numerical classifications follow an inverted scale: lower values represent higher levels.
+
+Severity is an exception to this numerical representation and uses dedicated symbols instead.
+:::
+
+## 1. Priority Classification
+
+**Position:** Red · Top
+
+Priority represents the urgency with which an error should be addressed.
+
+It considers business interests, operational requirements, and the importance of resolving an issue.
+
+Priority follows the zero-based numerical principle:
+
+- `0` represents the highest possible priority.
+- Increasing values represent progressively lower priority levels.
+
+Priority should be assessed independently of severity. An error with relatively low technical severity may still require immediate resolution due to business requirements.
+
+## 2. Severity Classification
+
+**Position:** Blue · Left
+
+Severity represents the extent of the impact caused by an error.
+
+It considers the affected user-space and the consequences of the issue.
+
+Unlike priority and other numerical dimensions, severity uses a dedicated symbol-based classification system.
+
+### Severity Levels
+
+The following symbols represent the severity hierarchy, ordered from highest to lowest:
+
+| Symbol      | Classification | Description                                      |
+| ----------- | -------------- | ------------------------------------------------ |
+| `**`        | Blocker        | Affects all users and prevents normal operation. |
+| `*`         | Critical       | Affects almost all users.                        |
+| `+` or `\|` | Major          | Represents a major error.                        |
+| `-` or `\`  | Minor          | Represents a minor error.                        |
+| `~`         | Trivial        | Represents a trivial error with minimal impact.  |
+
+### Understanding Severity
+
+**Blocker (`**`)\*\*
+
+The highest severity classification. Represents an error that affects all users and acts as a blocker to normal operation.
+
+**Critical (`*`)**
+
+Represents a critical error affecting almost all users, significantly impacting the usability or operation of the software.
+
+**Major (`+` or `|`)**
+
+Represents a major error with substantial impact on the affected users or system functionality.
+
+**Minor (`-` or `\`)**
+
+Represents a minor error with limited impact on users or system functionality.
+
+**Trivial (`~`)**
+
+The lowest severity classification. Represents an error with minimal impact on the overall system or user experience.
+
+:::note
+
+### Important
+
+The severity symbols are alternatives within their respective classifications:
+
+- `+` and `|` represent Major severity.
+- `-` and `\` represent Minor severity.
+
+The symbols should retain their defined meanings across implementations.
+:::
+
+## 3. Ease of Reproduction Classification
+
+**Position:** Green · Right
+
+Ease of Reproduction represents how easily and consistently an error can be reproduced.
+
+It considers the effort, time, and conditions required to reproduce an issue.
+
+The numerical classification follows the zero-based principle:
+
+- `0` represents the highest possible ease of reproduction.
+- Increasing values represent progressively lower ease of reproduction.
+
+This dimension helps developers understand how reproducible an issue is during investigation and debugging.
+
+## 4. Special Classification
+
+**Position:** White · Bottom
+
+The special section accommodates additional classifications and properties that cannot be adequately represented through the other dimensions.
+
+Unlike the other sections, this component supports both textual indicators and custom SVG symbols.
+
+Special classifications can communicate information such as:
+
+- Additional error characteristics.
+- Special handling requirements.
+- Domain-specific classifications.
+- Organisation-specific indicators.
+- Other relevant properties.
+
+### Symbols and Text
+
+The special section is designed to be extensible.
+
+Developers and organisations can introduce their own symbols and textual indicators to represent additional information.
+
+Every custom indicator should have:
+
+- **A defined meaning:** Its purpose must be clearly established.
+- **Documentation:** Its interpretation and intended usage must be documented.
+- **Consistency:** It should not conflict with existing conventions.
+- **Practical relevance:** It should communicate meaningful information.
+
+Custom indicators should be documented alongside their corresponding extensions to ensure that other developers can interpret them correctly.
+
+## Independent Dimensions
+
+The four components of a Vinayachandran Diagram represent independent characteristics.
+
+They should not be treated as interchangeable or derived directly from one another.
+
+For example:
+
+- A high-severity error does not necessarily have the highest resolution priority.
+- A high-priority error does not necessarily have high severity.
+- An easily reproducible error is not necessarily more severe.
+- Special indicators provide additional context rather than replacing existing classifications.
+
+This separation allows developers to represent more nuanced error scenarios.
+
+## Interpreting a Classification
+
+When analysing a Vinayachandran Diagram, consider each component independently:
+
+1. Examine the red section to determine resolution priority.
+2. Examine the blue section to determine severity.
+3. Examine the green section to determine ease of reproduction.
+4. Examine the white section to identify additional symbols or textual indicators.
+
+Remember:
+
+- Numerical classifications use an inverted scale, where `0` represents the highest level.
+- Severity uses a dedicated symbolic hierarchy, where `**` represents the highest severity and `~` the lowest.
+
+## Extensibility and Custom Classifications
+
+The classification system is designed to evolve alongside software development requirements.
+
+The core specification establishes the fundamental classification dimensions, while extensions allow developers and organisations to introduce additional indicators and conventions.
+
+Extensions must not silently redefine the meaning of existing core classifications.
+
+Any proposed changes to the core numerical scales, severity symbols, or classification rules should be documented and reviewed before becoming part of the standard.
+
+## Summary
+
+The Vinayachandran classification system organises software error information into four independent dimensions:
+
+- **Priority:** How urgently should the error be resolved?
+- **Severity:** How significant is the impact?
+- **Ease of Reproduction:** How easily can the error be reproduced?
+- **Special Indicators:** What additional properties or classifications should be communicated?
+
+By combining numerical priority and reproducibility scales, a symbolic severity hierarchy, and an extensible special indicator system, Vinayachandran Diagrams provide a structured approach to software error classification.

@@ -1,0 +1,157 @@
+---
+title: Special Properties
+description: Explore the special symbols and indicators used in Vinayachandran Diagrams to classify software bugs and communicate additional error characteristics.
+---
+
+# Special Properties
+
+The white section of a Vinayachandran Diagram is reserved for special properties and error classifications.
+
+Unlike the other three sections, it supports symbols, abbreviations, and textual indicators. These identify the nature or category of an error, providing additional context beyond its severity, priority, and ease of reproduction.
+
+## Available Properties
+
+The core specification currently defines the following special properties:
+
+| Symbol | Classification         | Description                                                                                           |
+| ------ | ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| `λ`    | Functional Bugs        | Identifies errors affecting the intended functionality or behaviour of software.                      |
+| `∃`    | Logical Errors         | Identifies errors arising from incorrect logic, reasoning, or program conditions.                     |
+| `{}`   | Syntax Bugs            | Identifies errors involving incorrect syntax or violations of language grammar.                       |
+| `∂`    | Boundary Errors        | Identifies errors involving boundaries, limits, or edge conditions.                                   |
+| `MAY`  | Crash Bugs             | Identifies errors that cause software to crash or terminate unexpectedly.                             |
+| `PERF` | Performance Bugs       | Identifies errors affecting application performance or efficiency.                                    |
+| `XP`   | Compatibility Bugs     | Identifies errors involving compatibility between different environments, platforms, or technologies. |
+| `∮`    | Integration Bugs       | Identifies errors involving interactions or integration between different components or systems.      |
+| `RE`   | Regression Bugs        | Identifies errors where previously working functionality becomes defective following a change.        |
+| `X`    | Security Bugs          | Identifies errors involving security vulnerabilities or weaknesses.                                   |
+| `UX`   | UI/UX & Usability Bugs | Identifies errors affecting the user interface, user experience, or usability of software.            |
+
+## Property Reference
+
+### 1. Functional Bugs
+
+**Symbol:** `λ`
+
+Functional bugs affect the intended behavior or functionality of an application.
+
+They occur when a feature or component does not operate according to its expected requirements or specifications.
+
+### 2. Logical Errors
+
+**Symbol:** `∃`
+
+Logical errors arise from incorrect program logic, conditions, or decision-making.
+
+They may cause an application to produce unexpected results even when the underlying code is syntactically valid.
+
+### 3. Syntax Bugs
+
+**Symbol:** `{}`
+
+Syntax bugs involve violations of the grammatical rules of a programming language.
+
+They may prevent code from being parsed, compiled, or interpreted correctly.
+
+### 4. Boundary Errors
+
+**Symbol:** `∂`
+
+Boundary errors involve incorrect handling of limits, ranges, and edge conditions.
+
+They may occur when software processes values or inputs at or around defined boundaries.
+
+### 5. Crash Bugs
+
+**Symbol:** `MAY`
+
+Crash bugs cause an application or one of its components to terminate unexpectedly.
+
+They can interrupt normal operation and potentially prevent users from accessing affected functionality.
+
+### 6. Performance Bugs
+
+**Symbol:** `PERF`
+
+Performance bugs affect the efficiency, responsiveness, or resource utilization of an application.
+
+They may result in degraded performance, excessive resource consumption, or unexpected delays.
+
+### 7. Compatibility Bugs
+
+**Symbol:** `XP`
+
+Compatibility bugs involve failures or unexpected behavior across different platforms, operating systems, environments, browsers, or technologies.
+
+They affect the ability of software to operate consistently across supported environments.
+
+### 8. Integration Bugs
+
+**Symbol:** `∮`
+
+Integration bugs occur when different components, modules, services, or external systems fail to interact as expected.
+
+They may arise from inconsistencies in communication, interfaces, or data exchange.
+
+### 9. Regression Bugs
+
+**Symbol:** `RE`
+
+Regression bugs occur when previously functional behavior becomes defective following a code change, update, or modification.
+
+They can affect existing functionality that was previously working as intended.
+
+### 10. Security Bugs
+
+**Symbol:** `X`
+
+Security bugs involve vulnerabilities or weaknesses that may compromise the confidentiality, integrity, or availability of a system or its data.
+
+They require appropriate investigation and remediation.
+
+### 11. UI/UX & Usability Bugs
+
+**Symbol:** `UX`
+
+UI/UX and usability bugs affect how users interact with and experience an application.
+
+They may involve inconsistent interfaces, confusing interactions, accessibility issues, or unexpected user-facing behavior.
+
+## Usage
+
+Special properties are represented in the white section of a Vinayachandran Diagram.
+
+Each indicator communicates a specific error classification and should be interpreted according to its documented meaning.
+
+For example, a diagram containing `PERF` in its white section identifies the associated issue as a performance bug.
+
+These indicators complement the other diagram dimensions:
+
+- **Priority:** Indicates the urgency of resolving the issue.
+- **Severity:** Indicates the extent of the impact.
+- **Ease of Reproduction:** Indicates how easily the issue can be reproduced.
+- **Special Properties:** Identify the nature or category of the issue.
+
+## Extensibility
+
+The special-property system is designed to accommodate additional classifications and specialized indicators.
+
+Developers and organizations may introduce custom properties to address requirements that are not covered by the existing classifications.
+
+Custom properties should:
+
+- Have a clearly defined symbol or identifier.
+- Represent a meaningful and distinguishable classification.
+- Include a documented description and intended usage.
+- Avoid conflicting with existing core properties.
+- Provide examples where necessary.
+
+Contributions proposing new core properties are subject to review, while organization-specific properties may be maintained as documented extensions.
+
+## Summary
+
+Special properties provide an additional classification dimension within Vinayachandran Diagrams.
+
+By using recognizable symbols and identifiers, they allow developers to communicate the nature of software errors without relying entirely on lengthy textual descriptions.
+
+The core specification provides an extensible collection of indicators that can evolve alongside software development requirements.

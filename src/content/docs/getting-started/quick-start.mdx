@@ -1,0 +1,170 @@
+---
+title: Quick Start
+description: Generate your first Vinayachandran Diagram in a few minutes using the Diagram Generation API.
+---
+
+# Quick Start
+
+Create your first Vinayachandran Diagram by sending a JSON request to the Diagram Generation API. The API returns an SVG image that you can save, display, or integrate into your application.
+
+## 1. Understand the Four Fields
+
+Every diagram contains four sections:
+
+| Position | Colour | Field             | Represents                                           |
+| -------- | ------ | ----------------- | ---------------------------------------------------- |
+| Top      | Red    | `priority`        | How urgently the issue should be resolved.           |
+| Left     | Blue   | `severity`        | The impact of the error.                             |
+| Right    | Green  | `reproducibility` | How easily the error can be reproduced.              |
+| Bottom   | White  | `special`         | The error classification or an additional indicator. |
+
+Severity uses symbols rather than the numerical scale. Its levels range from `**` (Blocker) down to `~` (Trivial). Numerical dimensions use an inverted scale: `0` represents the highest possible level. The permitted scale for each numerical dimension is defined by the applicable specification.
+
+## 2. Start the API
+
+Run your Astro project using its development command. In a standard Astro project, this is commonly:
+
+```bash
+npm run dev
+```
+
+The local development server is commonly available at `http://localhost:4321`. The API endpoint is:
+
+```text
+POST http://localhost:4321/api/v1/diagrams
+```
+
+The endpoint runs on demand. Your Astro deployment therefore needs a server-capable adapter; a purely static deployment cannot execute this POST endpoint without a server runtime.
+
+## 3. Generate Your First Diagram
+
+The quickest way to generate a diagram is with `curl`:
+
+```bash
+curl -X POST http://localhost:4321/api/v1/diagrams \
+  -H "Content-Type: application/json" \
+  -d '{
+    "severity": "**",
+    "priority": "0",
+    "reproducibility": "0",
+    "special": {
+      "type": "text",
+      "value": "MAY"
+    }
+  }' \
+  --output diagram.svg
+```
+
+This example uses:
+
+- `**` for Blocker severity.
+- `0` for the highest priority level.
+- `0` for the highest ease-of-reproduction level.
+- `MAY` to identify a crash bug.
+
+The command saves the generated SVG as `diagram.svg`. Open that file in a browser or an SVG-compatible image viewer.
+
+## 4. Use a Special SVG Symbol
+
+The white section can contain a text indicator or a custom SVG symbol. To use an SVG symbol, set `special.type` to `svg` and provide a `paths` array.
+
+This example places a warning symbol in the white section:
+
+```bash
+curl -X POST http://localhost:4321/api/v1/diagrams \
+  -H "Content-Type: application/json" \
+  -d '{
+    "severity": "*",
+    "priority": "1",
+    "reproducibility": "2",
+    "special": {
+      "type": "svg",
+      "viewBox": "0 0 24 24",
+      "paths": [
+        {
+          "d": "M12 2 L22 20 H2 Z",
+          "fill": "none",
+          "stroke": "#000000",
+          "strokeWidth": 1.8
+        },
+        {
+          "d": "M11 7 H13 V14 H11 Z",
+          "fill": "#000000"
+        },
+        {
+          "d": "M11 16 H13 V18 H11 Z",
+          "fill": "#000000"
+        }
+      ]
+    }
+  }' \
+  --output warning-diagram.svg
+```
+
+For more information about custom symbols, including path syntax, colours, and `viewBox`, see [Customisation](./customization).
+
+## 5. Generate a Diagram in JavaScript
+
+You can call the API from a browser or a frontend application with `fetch`. Because the endpoint returns an SVG image, read the response as a `Blob` rather than as JSON.
+
+```js
+async function generateDiagram() {
+  const response = await fetch("/api/v1/diagrams", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      severity: "+",
+      priority: "1",
+      reproducibility: "2",
+      special: {
+        type: "text",
+        value: "PERF",
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.error ?? "Diagram generation failed.");
+  }
+
+  const svgBlob = await response.blob();
+  const imageUrl = URL.createObjectURL(svgBlob);
+
+  const image = document.querySelector("#diagram-preview");
+  image.src = imageUrl;
+}
+
+generateDiagram().catch(console.error);
+```
+
+Add an image element to your page:
+
+```html
+<img id="diagram-preview" alt="Generated Vinayachandran Diagram" width="500" />
+```
+
+When replacing a previously generated diagram, revoke its previous object URL with `URL.revokeObjectURL()` to release the browser resource.
+
+## 6. Understand the Response
+
+A successful request returns the SVG document directly.
+
+| Status | Meaning                              | Response                       |
+| ------ | ------------------------------------ | ------------------------------ |
+| `200`  | Diagram generated successfully.      | `image/svg+xml; charset=utf-8` |
+| `400`  | Invalid JSON or diagram parameters.  | JSON error object.             |
+| `413`  | Request body exceeds the size limit. | JSON error object.             |
+
+The generated SVG has a `1000 × 1000` viewBox and is returned inline as `vinayachandran-diagram.svg`. The API does not store generated diagrams.
+
+## Next Steps
+
+- [Diagram Anatomy](./diagram-anatomy) — understand each section of the diagram.
+- [Classification System](./classification-system) — learn the severity symbols and numerical dimensions.
+- [Special Properties](./special-properties) — see the available error-classification indicators.
+- [Creating Diagrams](./creating-diagrams) — read the complete API reference.
+- [Customisation](./customization) — create custom SVG symbols for the white section.
+- [Practical Examples](./practical-examples) — explore example error scenarios.
