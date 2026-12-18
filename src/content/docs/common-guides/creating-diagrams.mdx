@@ -11,6 +11,36 @@ The API accepts a JSON payload containing the diagram's severity, priority, ease
 
 `POST /api/v1/diagrams`
 
+### Local
+
+When running the project locally with `npm run dev`, use:
+
+```text
+http://localhost:4321/api/v1/diagrams
+```
+
+Set the endpoint in your shell before running the examples below:
+
+```bash
+API_URL="http://localhost:4321/api/v1/diagrams"
+```
+
+### Deployed
+
+To use the public deployment, set the endpoint to:
+
+```text
+https://vinayachandran-diagrams.whynt.in/api/v1/diagrams
+```
+
+Set it in your shell before running the examples below:
+
+```bash
+API_URL="https://vinayachandran-diagrams.whynt.in/api/v1/diagrams"
+```
+
+For each example below, use the `API_URL` value for either the local or deployed environment.
+
 | Property              | Value                          |
 | --------------------- | ------------------------------ |
 | Method                | `POST`                         |
@@ -135,7 +165,7 @@ The following example generates a diagram with:
 - **Special Property:** `PERF` (Performance Bug)
 
 ```bash
-curl -X POST http://localhost:4321/api/v1/diagrams \
+curl -X POST "$API_URL" \
   -H "Content-Type: application/json" \
   -d '{
     "severity": "**",
@@ -154,7 +184,7 @@ curl -X POST http://localhost:4321/api/v1/diagrams \
 The following example generates a diagram with a custom star-shaped SVG symbol in the white section.
 
 ```bash
-curl -X POST http://localhost:4321/api/v1/diagrams \
+curl -X POST "$API_URL" \
   -H "Content-Type: application/json" \
   -d '{
     "severity": "-",
