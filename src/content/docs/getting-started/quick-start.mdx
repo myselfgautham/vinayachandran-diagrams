@@ -18,28 +18,20 @@ Every diagram contains four sections:
 
 Severity uses symbols rather than the numerical scale. The hierarchy runs from `**` (Blocker) down to `~` (Trivial). Numerical dimensions use an inverted scale: `0` represents the highest possible level. Do not assume a fixed maximum numerical value; use the scale defined by the applicable specification.
 
-## 2. Start the API
-
-Run your Astro project using its development command. In a standard Astro project, this is commonly:
-
-```bash
-npm run dev
-```
-
-The local development server is commonly available at `http://localhost:4321`. The API endpoint is:
+## 2. Use the deployed API
 
 ```text
-POST http://localhost:4321/api/v1/diagrams
+POST https://vinayachandran-diagrams.whynt.in/api/v1/diagrams
 ```
 
-The endpoint runs on demand. Your Astro deployment therefore needs a server-capable adapter; a purely static deployment cannot execute this POST endpoint without a server runtime.
+The API accepts JSON requests and returns an SVG image. No authentication is required.
 
 ## 3. Generate Your First Diagram
 
 The quickest way to generate a diagram is with `curl`:
 
 ```bash
-curl -X POST http://localhost:4321/api/v1/diagrams \
+curl -X POST https://vinayachandran-diagrams.whynt.in/api/v1/diagrams \
   -H "Content-Type: application/json" \
   -d '{
     "severity": "**",
@@ -69,7 +61,7 @@ The white section can contain a text indicator or a custom SVG symbol. To use an
 This example places a warning symbol in the white section:
 
 ```bash
-curl -X POST http://localhost:4321/api/v1/diagrams \
+curl -X POST https://vinayachandran-diagrams.whynt.in/api/v1/diagrams \
   -H "Content-Type: application/json" \
   -d '{
     "severity": "*",
@@ -107,21 +99,24 @@ You can call the API from a browser or a frontend application with `fetch`. Beca
 
 ```js
 async function generateDiagram() {
-  const response = await fetch("/api/v1/diagrams", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      severity: "+",
-      priority: "1",
-      reproducibility: "2",
-      special: {
-        type: "text",
-        value: "PERF",
+  const response = await fetch(
+    "https://vinayachandran-diagrams.whynt.in/api/v1/diagrams",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
       },
-    }),
-  });
+      body: JSON.stringify({
+        severity: "+",
+        priority: "1",
+        reproducibility: "2",
+        special: {
+          type: "text",
+          value: "PERF",
+        },
+      }),
+    },
+  );
 
   if (!response.ok) {
     const error = await response.json();
@@ -137,6 +132,10 @@ async function generateDiagram() {
 
 generateDiagram().catch(console.error);
 ```
+
+Browser requests from a different origin may be blocked by the browser's
+same-origin policy because the API does not configure cross-origin access. In
+that case, call the API from your server or provide a same-origin proxy.
 
 Add an image element to your page:
 

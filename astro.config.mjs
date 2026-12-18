@@ -2,9 +2,53 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
-import node from "@astrojs/node";
+import cloudflare from "@astrojs/cloudflare";
+
+const stubSatteriInWorker = {
+  name: "stub-satteri-in-worker",
+  enforce: "pre",
+  /**
+   * @param {string} id
+   */
+  resolveId(id) {
+    if (
+      // @ts-ignore
+      this.environment?.name === "ssr" &&
+      (id === "satteri" || id.startsWith("@bruits/satteri"))
+    ) {
+      return "\0satteri-worker-stub";
+    }
+  },
+  /**
+   * @param {string} id
+   */
+  load(id) {
+    if (id === "\0satteri-worker-stub") {
+      return `
+        const noop = (v) => v;
+        export default {};
+        export const htmlToHast = () => ({ type: 'root', children: [] });
+        export const hastToHtml = () => '';
+        export const markdownToHtml = () => ({ html: '' });
+        export const markdownToJs = () => ({ code: '' });
+        export const mdxToJs = () => ({ code: '' });
+        export const markdownToMdast = () => ({ type: 'root', children: [] });
+        export const mdxToMdast = () => ({ type: 'root', children: [] });
+        export const markdownToHast = () => ({ type: 'root', children: [] });
+        export const mdxToHast = () => ({ type: 'root', children: [] });
+        export const defineMdastPlugin = noop;
+        export const defineHastPlugin = noop;
+        export const normalizePlugins = (p) => p ?? [];
+        export const visitMdastHook = noop;
+        export const visitHastHook = noop;
+      `;
+    }
+  },
+};
 
 export default defineConfig({
+  output: "server",
+
   integrations: [
     starlight({
       title: "Vinayachandran Diagrams",
@@ -49,7 +93,9 @@ export default defineConfig({
     }),
   ],
 
-  adapter: node({
-    mode: "standalone",
-  }),
+  vite: {
+    plugins: [stubSatteriInWorker],
+  },
+
+  adapter: cloudflare(),
 });

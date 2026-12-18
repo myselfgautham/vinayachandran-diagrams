@@ -1,0 +1,10 @@
+allowBuilds:
+  workerd: true
+
+overrides:
+  "@astrojs/starlight>@astrojs/markdown-satteri": "^0.5.0"
+
+supportedArchitectures:
+  cpu:
+    - current
+    - wasm32
