@@ -10,7 +10,8 @@
     "astro": "astro",
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
-    "generate-types": "cf workers types"
+    "generate-types": "cf workers types",
+    "deploy": "astro build && cf deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
