@@ -4,6 +4,8 @@ import starlight from "@astrojs/starlight";
 
 import cloudflare from "@astrojs/cloudflare";
 
+import sitemap from "@astrojs/sitemap";
+
 const stubSatteriInWorker = {
   name: "stub-satteri-in-worker",
   enforce: "pre",
@@ -47,6 +49,7 @@ const stubSatteriInWorker = {
 };
 
 export default defineConfig({
+  site: "https://vinayachandran-diagrams.whynt.in",
   output: "server",
 
   integrations: [
@@ -91,6 +94,7 @@ export default defineConfig({
         },
       ],
     }),
+    sitemap(),
   ],
 
   vite: {

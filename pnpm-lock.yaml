@@ -22,6 +22,9 @@ importers:
       "@astrojs/node":
         specifier: ^11.2.1
         version: 11.2.1(astro@7.5.2(@types/node@26.6.12)(yaml@2.9.1))(supports-color@10.2.2)
+      "@astrojs/sitemap":
+        specifier: ^3.7.8
+        version: 3.7.8
       "@astrojs/starlight":
         specifier: ^0.43.3
         version: 0.43.3(astro@7.5.2(@types/node@26.6.12)(yaml@2.9.1))(supports-color@10.2.2)

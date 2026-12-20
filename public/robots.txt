@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinayachandran-diagrams.whynt.in/sitemap-index.xml
