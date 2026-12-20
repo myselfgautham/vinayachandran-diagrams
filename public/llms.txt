@@ -1,0 +1,28 @@
+# Vinayachandran Diagrams
+
+> Documentation for Vinayachandran Diagrams, also known as Whynt Triage Diagrams or Error Diamonds: an extensible visual system for software error triage.
+
+Vinayachandran Diagrams use four independent dimensions: priority (red, top), severity (blue, left), ease of reproduction (green, right), and special properties (white, bottom). Numerical dimensions use an inverted scale where 0 is the highest level; severity uses the defined symbolic classifications.
+
+The public documentation and API are hosted at https://vinayachandran-diagrams.whynt.in/.
+
+## Documentation
+
+- [Introduction](https://vinayachandran-diagrams.whynt.in/getting-started/introduction/): What the system is and how it is used.
+- [Motivation and Philosophy](https://vinayachandran-diagrams.whynt.in/getting-started/motivation-and-philosophy/): Design goals and principles.
+- [Quick Start](https://vinayachandran-diagrams.whynt.in/getting-started/quick-start/): Generate a diagram using the deployed API.
+- [Diagram Anatomy](https://vinayachandran-diagrams.whynt.in/core-concepts/diagram-anatomy/): Diagram positions, colours, and attributes.
+- [Classification System](https://vinayachandran-diagrams.whynt.in/core-concepts/classification-systems/): Numerical dimensions and severity symbols.
+- [Special Properties](https://vinayachandran-diagrams.whynt.in/core-concepts/special-properties/): Core special-property symbols and classifications.
+- [Creating Diagrams](https://vinayachandran-diagrams.whynt.in/common-guides/creating-diagrams/): API request fields, validation, and responses.
+- [Practical Examples](https://vinayachandran-diagrams.whynt.in/common-guides/practical-examples/): Example API requests and generated diagrams.
+- [Customisation](https://vinayachandran-diagrams.whynt.in/common-guides/customization/): Custom text and SVG path properties.
+- [Contributing](https://vinayachandran-diagrams.whynt.in/community/contributing/): Contribution and extension guidance.
+
+## API
+
+- Endpoint: `POST https://vinayachandran-diagrams.whynt.in/api/v1/diagrams`
+- Authentication: none.
+- Request content type: `application/json`.
+- Successful responses return an SVG image; errors return JSON.
+- See the [API reference](https://vinayachandran-diagrams.whynt.in/common-guides/creating-diagrams/) for validation rules and response details.
